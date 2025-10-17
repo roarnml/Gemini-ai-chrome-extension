@@ -1,0 +1,36 @@
+# Node modules
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Build outputs (if any)
+dist/
+build/
+out/
+
+# VSCode settings
+.vscode/
+
+# Chrome extension local build / unpacked directories
+*.crx
+*.zip
+
+# Ignore Git metadata (usually unnecessary, but included for safety)
+.git/
+
+# Optional cache
+.cache/

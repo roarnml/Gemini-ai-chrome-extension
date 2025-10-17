@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Research Assistant - Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="options-container">
+      <h1>Gemini Research Assistant ⚙️</h1>
+
+      <div class="tabs">
+        <button class="active" data-tab="ai">AI</button>
+        <button data-tab="study">Study</button>
+        <button data-tab="interface">Interface</button>
+        <button data-tab="notes">Notes</button>
+      </div>
+
+      <div class="tab-content">
+        <!-- AI TAB -->
+        <section id="tab-ai" class="tab active">
+          <h2>AI Settings</h2>
+          <label>Gemini API Key</label>
+          <input type="password" id="geminiKey" />
+
+          <label>OpenAI API Key</label>
+          <input type="password" id="openaiKey" />
+
+          <label>Default Model</label>
+          <select id="model">
+            <option value="summarizer">Summarizer</option>
+            <option value="rewriter">Rewriter</option>
+            <option value="translator">Translator</option>
+          </select>
+
+          <label><input type="checkbox" id="offlineMode" /> Enable Offline Mode</label>
+          <button id="saveAI">Save</button>
+        </section>
+
+        <!-- STUDY TAB -->
+        <section id="tab-study" class="tab">
+          <h2>Reading & Study Tools</h2>
+          <label>Summary Length</label>
+          <select id="summaryLength">
+            <option value="short">Short</option>
+            <option value="medium">Medium</option>
+            <option value="long">Detailed</option>
+          </select>
+
+          <label>Tone</label>
+          <select id="tone">
+            <option value="neutral">Neutral</option>
+            <option value="simplified">Simplified</option>
+            <option value="academic">Academic</option>
+          </select>
+
+          <label>Language</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+          </select>
+          <button id="saveStudy">Save</button>
+        </section>
+
+        <!-- INTERFACE TAB -->
+        <section id="tab-interface" class="tab">
+          <h2>Interface & Accessibility</h2>
+          <label><input type="checkbox" id="darkMode" /> Enable Dark Mode</label>
+          <label><input type="checkbox" id="dyslexiaMode" /> Dyslexia-Friendly Font</label>
+          <label><input type="checkbox" id="enableSidebar" /> Enable Sidebar</label>
+          <button id="saveInterface">Save</button>
+        </section>
+
+        <!-- NOTES TAB -->
+        <section id="tab-notes" class="tab">
+          <h2>Notes & Storage</h2>
+          <label><input type="checkbox" id="autoSave" /> Auto-save highlights to notes</label>
+          <button id="exportNotes">Export Notes (JSON)</button>
+          <input type="file" id="importNotes" accept=".json" />
+        </section>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

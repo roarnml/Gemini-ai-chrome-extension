@@ -1,0 +1,29 @@
+#gemini-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px 0 0 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2147483647;
+  user-select: none;
+}
+
+#gemini-toggle:hover {
+  background: rgba(0, 0, 0, 0.7);
+  padding-right: 12px;
+}
+
+/* Responsive: smaller on narrow screens */
+@media (max-width: 500px) {
+  #gemini-toggle {
+    font-size: 16px;
+    padding: 3px 6px;
+  }
+}
