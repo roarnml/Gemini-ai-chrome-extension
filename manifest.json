@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gemini Research Assistant",
-  "version": "2.0",
+  "version": "2.0.2",
   "description": "A side-panel AI research assistant powered by Gemini and OpenAI.",
   "permissions": [
     "storage",
@@ -10,41 +10,42 @@
     "contextMenus",
     "notifications"
   ],
+  "host_permissions": ["https://*/*", "http://*/*"],
   "background": {
     "service_worker": "background.js"
   },
-  "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
-  "host_permissions": [
-    "https://*/*",
-    "http://*/*"
-  ],
-  "content_scripts": [
-        {
-            "matches": ["<all_urls>"],
-            "js": ["content/sideToggle.js", "content/pageCapture.js"],
-            "css": ["content/sideToggle.css"],
-            "run_at": "document_idle"
-        }
-    ],
   "action": {
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "Open Gemini Research Assistant"
+    "default_title": "Gemini Research Assistant"
   },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/sideToggle.js", "content/pageCapture.js"],
+      "css": ["content/sideToggle.css"],
+      "run_at": "document_idle"
+    }
+  ],
   "web_accessible_resources": [
     {
       "resources": [
+        "panel/panel.html",
+        "panel/panel.js",
+        "panel/panel.css",
         "panel/*",
         "icons/*"
       ],
       "matches": ["<all_urls>"]
     }
-  ]
+  ],
+  "options_page": "options/options.html"
 }

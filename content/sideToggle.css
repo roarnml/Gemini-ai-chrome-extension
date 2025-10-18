@@ -21,9 +21,19 @@
 }
 
 /* Responsive: smaller on narrow screens */
-@media (max-width: 500px) {
+
+@media (max-width: 768px) {
+  #gemini-panel {
+    width: 90vw !important;
+  }
+  #gemini-toggle {
+    font-size: 18px;
+    padding: 3px 6px;
+  }
+}
+@media (max-width: 480px) {
   #gemini-toggle {
     font-size: 16px;
-    padding: 3px 6px;
+    padding: 2px 5px;
   }
 }
