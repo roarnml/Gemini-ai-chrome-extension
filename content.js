@@ -24,8 +24,8 @@ function showOverlay(text) {
   div.style.bottom = "20px";
   div.style.maxWidth = "360px";
   div.style.zIndex = 2147483647;
-  div.style.boxShadow = "0 6px 18px rgba(0,0,0,0.2)";
-  div.style.background = "white";
+  div.style.boxShadow = "0 6px 18px rgba(240, 205, 10, 1)";
+  div.style.background = "black";
   div.style.borderRadius = "8px";
   div.style.padding = "12px";
   div.style.fontFamily = "Arial, sans-serif";

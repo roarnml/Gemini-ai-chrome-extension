@@ -1,3 +1,4 @@
+// options.js
 document.addEventListener("DOMContentLoaded", async () => {
   // ---------- Tab Navigation ----------
   const tabs = document.querySelectorAll(".tabs button");
@@ -9,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       sections.forEach((s) => s.classList.remove("active"));
       tab.classList.add("active");
       document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
-    }),
+    })
   );
 
   // ---------- Default Settings ----------
@@ -33,7 +34,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (el) inputs[key] = el;
   });
 
-  // ---------- Toast Notification ----------
+  // ---------- Toast ----------
   const showToast = (message, type = "success") => {
     const toast = document.getElementById("toast");
     toast.textContent = message;
@@ -41,7 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     setTimeout(() => toast.classList.remove("show"), 2000);
   };
 
-  // ---------- Load Saved Settings ----------
+  // ---------- Load Saved ----------
   const saved = await chrome.storage.sync.get(defaults);
   for (const key in saved) {
     const el = inputs[key];
@@ -50,7 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     else el.value = saved[key];
   }
 
-  // ---------- Save Function ----------
+  // ---------- Save ----------
   const saveGroup = async (fields) => {
     const data = {};
     fields.forEach((f) => {
@@ -62,7 +63,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     showToast("Settings saved!");
   };
 
-  // ---------- Button Handlers ----------
+  // ---------- Button Actions ----------
   document.getElementById("saveAI").onclick = () =>
     saveGroup(["geminiKey", "openaiKey", "model", "offlineMode"]);
 

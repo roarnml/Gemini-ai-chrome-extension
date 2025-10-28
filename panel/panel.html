@@ -1,219 +1,126 @@
-<!--ctype html>
+<!--<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Gemini Research Assistant</title>
-    <link rel="stylesheet" href="panel.css" />
-    <style>
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background: #0b1220d3; /* or transparent if you want see-through */
-        color: #fff;
-        height: 100%;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Research Assistant Panel</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
 
-      }
-    </style>
-  </head>
-  <body>
-    <!-- === Full AI Panel (no toggle arrow here) === >
-    <div id="ai-panel">
-      <div class="panel-wrapper">
-        <!-- === Toolbar: Modes === ->
-        <header class="toolbar modes">
-          <button data-mode="summarize" class="mode active" title="Summarize">
-            🧠
-          </button>
-          <button data-mode="rewrite" class="mode" title="Rewrite">✍️</button>
-          <button data-mode="translate" class="mode" title="Translate">
-            🌐
-          </button>
-          <button data-mode="generate" class="mode" title="Generate Image">
-            🖼️
-          </button>
-          <button data-mode="save" class="mode" title="Save Note">💾</button>
-        </header>
+<body>
+  <div class="panel-wrapper" id="main-chat">
 
-        <!-- === Controls: Provider, Tone, Length, Attach, Clear === >
-        <section class="controls">
-          <select id="provider-select">
-            <option value="gemini" selected>Gemini</option>
-            <option value="openai">OpenAI</option>
-          </select>
+     === CONTROL BAR === 
+    <section class="controls">
+      <select id="provider-select">
+        <option value="gemini" selected>Gemini</option>
+        <option value="openai">OpenAI</option>
+      </select>
 
-          <select id="tone-select">
-            <option value="neutral">Neutral</option>
-            <option value="formal">Formal</option>
-            <option value="friendly">Friendly</option>
-          </select>
+      <select id="tone-select">
+        <option value="neutral" selected>Neutral</option>
+        <option value="formal">Formal</option>
+        <option value="friendly">Friendly</option>
+      </select>
 
-          <select id="length-select">
-            <option value="short">Short</option>
-            <option value="medium" selected>Medium</option>
-            <option value="long">Long</option>
-          </select>
+      <select id="length-select">
+        <option value="short">Short</option>
+        <option value="medium" selected>Medium</option>
+        <option value="long">Long</option>
+      </select>
 
-          <button id="attachBtn" title="Attach file">📎</button>
-          <input id="fileInput" type="file" hidden />
-          <button id="clearBtn" title="Clear chat">🧹</button>
-        </section>
+      <button id="attachBtn" title="Attach file">📎</button>
+      <input id="fileInput" type="file" hidden />
+      <button id="clearBtn" title="Clear chat">🧹</button>
+    </section>
 
-        <!-- === Chat Container (Messages) === ->
-        <main id="messages" class="chat-container">
-          <!-- messages appended here ->
-        </main>
+     === INTENT TAG === 
+    <div id="intentTag" class="intent-tag" style="display:none;"></div>
 
-        <!-- === Quick Actions === ->
-        <div id="quick-actions">
-          <button>Summarize this</button>
-          <button>Rewrite this</button>
-          <button>Explain this</button>
-        </div>
+     === CHAT MESSAGES === 
+    <main id="messages" class="chat-container"></main>
 
-        <!-- === Input / Chat Controls === ->
-        <div id="chat-controls">
-          <input id="chat-input" type="text" placeholder="Type or speak..." />
-          <button id="mic-btn" title="Speak">🎤</button>
-          <button id="send-btn" title="Send">→</button>
-        </div>
+     === AI STATUS INDICATOR === 
+    <div id="ai-status" class="typing" style="display:none;">🤖 AI thinking…</div>
 
-        <!-- === Footer Info === --
-        <div class="footer">Powered by Gemini / OpenAI • Streaming Ready</div>
-      </div>
+     === QUICK ACTIONS === 
+    <div id="quick-actions">
+      <button class="quick-btn" data-action="summarize">Summarize this</button>
+      <button class="quick-btn" data-action="rewrite">Rewrite this</button>
+      <button class="quick-btn" data-action="explain">Explain this</button>
     </div>
 
-    <script src="panel.js"></script>
-  </body>
-</html>
--->
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Gemini Research Assistant</title>
-    <link rel="stylesheet" href="panel.css" />
-  </head>
-  <body>
-    <div id="ai-panel">
-      <!-- === Top Utility Bar === -->
-      <div class="utility-bar">
-        <button id="profile-btn" title="Profile">👤</button>
-        <button id="parameters-btn" title="AI Settings">⚙️</button>
-        <button id="history-btn" title="Prompt History">🧾</button>
-      </div>
-
-      <!-- === Main Chat Wrapper === -->
-      <div class="panel-wrapper" id="main-chat">
-        <!--der class="toolbar modes">
-          <button data-mode="summarize" class="mode active" title="Summarize">🧠</button>
-          <button data-mode="rewrite" class="mode" title="Rewrite">✍️</button>
-          <button data-mode="translate" class="mode" title="Translate">🌐</button>
-          <button data-mode="generate" class="mode" title="Generate Image">🖼️</button>
-          <button data-mode="save" class="mode" title="Save Note">💾</button>
-      </header>-->
-
-        <section class="controls">
-          <select id="provider-select">
-            <option value="gemini" selected>Gemini</option>
-            <option value="openai">OpenAI</option>
-          </select>
-
-          <select id="tone-select">
-            <option value="neutral">Neutral</option>
-            <option value="formal">Formal</option>
-            <option value="friendly">Friendly</option>
-          </select>
-
-          <select id="length-select">
-            <option value="short">Short</option>
-            <option value="medium" selected>Medium</option>
-            <option value="long">Long</option>
-          </select>
-
-          <button id="attachBtn" title="Attach file">📎</button>
-          <input id="fileInput" type="file" hidden />
-          <button id="clearBtn" title="Clear chat">🧹</button>
-        </section>
-
-        <main id="messages" class="chat-container"></main>
-
-        <div id="quick-actions">
-          <button>Summarize this</button>
-          <button>Rewrite this</button>
-          <button>Explain this</button>
-        </div>
-
-        <div id="chat-controls">
-          <input id="chat-input" type="text" placeholder="Type or speak..." />
-          <button id="mic-btn" title="Speak">🎤</button>
-          <button id="send-btn" title="Send">→</button>
-        </div>
-
-        <div class="footer">Powered by Gemini / OpenAI • Streaming Ready</div>
-      </div>
-
-      <!-- === Sliding Panels === -->
-      <section id="profile-panel" class="side-panel">
-        <div class="panel-header">
-          <button class="back-btn">⬅</button>
-          <h3>Profile Management</h3>
-        </div>
-        <div class="panel-content">
-          <img src="https://via.placeholder.com/80" alt="avatar" class="avatar" />
-          <p><strong>Username:</strong> Jane Doe</p>
-          <p><strong>Email:</strong> jane@example.com</p>
-          <label>Theme:
-            <select>
-              <option>Dark</option>
-              <option>Light</option>
-            </select>
-          </label>
-          <label>API Key:
-            <input type="password" placeholder="••••••••" />
-          </label>
-          <button class="logout-btn">Logout</button>
-        </div>
-      </section>
-
-      <section id="parameters-panel" class="side-panel">
-        <div class="panel-header">
-          <button class="back-btn">⬅</button>
-          <h3>AI Parameters</h3>
-        </div>
-        <div class="panel-content">
-          <label>Temperature <input type="range" min="0" max="1" step="0.1" value="0.7" /></label>
-          <label>Max Tokens <input type="number" value="512" /></label>
-          <label>Provider
-            <select>
-              <option>Gemini</option>
-              <option>OpenAI</option>
-            </select>
-          </label>
-          <label>Tone
-            <select>
-              <option>Neutral</option>
-              <option>Formal</option>
-              <option>Friendly</option>
-            </select>
-          </label>
-        </div>
-      </section>
-
-      <section id="history-panel" class="side-panel">
-        <div class="panel-header">
-          <button class="back-btn">⬅</button>
-          <h3>Prompt History</h3>
-        </div>
-        <div class="panel-content" id="history-list">
-          <p>No prompts yet.</p>
-        </div>
-      </section>
+     === INPUT AREA =
+    <div id="chat-controls">
+      <input id="chat-input" type="text" placeholder="Type or speak..." />
+      <button id="mic-btn" title="Speak">🎤</button>
+      <button id="send-btn" title="Send">→</button>
     </div>
 
-    <script src="panel.js"></script>
-  </body>
+     === FOOTER =
+    <div class="footer">
+      <span>Powered by Gemini / OpenAI • Streaming Ready</span>
+    </div>
+
+  </div>
+
+  <script src="panel.js" type="module"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Assistant Panel</title>
+  <link rel="stylesheet" href="panel.css" />
+  <link rel="icon" href="../icons/icon128.png" />
+</head>
+
+<body>
+  <div id="panel-container">
+    <!-- ===== HEADER ===== -->
+    <header class="panel-header">
+      <h1>Gemini Assistant</h1>
+      <select id="tool-select" title="Choose AI Tool">
+        <option value="auto" selected>Auto Detect</option>
+        <option value="writer">Writer</option>
+        <option value="rewriter">Rewriter</option>
+        <option value="summarizer">Summarizer</option>
+        <option value="proofreader">Proofreader</option>
+      </select>
+    </header>
+
+    <!-- ===== CHAT AREA ===== -->
+    <main class="chat-window" id="chat-window">
+      <div class="chat-bubble ai">
+        👋 Hi! I’m your Gemini-powered assistant.  
+        Paste or type any text below — I’ll detect what you need automatically.
+      </div>
+    </main>
+
+    <!-- ===== TOOLBAR ===== -->
+    <div class="toolbar">
+      <button id="btn-summarize" title="Summarize text">🧩 Summarize</button>
+      <button id="btn-rewrite" title="Rewrite text">✍️ Rewrite</button>
+      <button id="btn-explain" title="Explain text">💡 Explain</button>
+    </div>
+
+    <!-- ===== INPUT BAR ===== -->
+    <div class="input-bar">
+      <textarea id="user-input" placeholder="Type your text or question..."></textarea>
+      <button id="send-btn" title="Send message">➤</button>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="panel-footer">
+      Powered by <a href="https://gemini.google.com/" target="_blank">Gemini API</a> |
+      v1.0.0
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script src="panel.js" type="module"></script>
+</body>
 </html>

@@ -1,19 +1,25 @@
 {
   "manifest_version": 3,
   "name": "Gemini Research Assistant",
-  "version": "2.0.2",
-  "description": "A side-panel AI research assistant powered by Gemini and OpenAI.",
+  "version": "3.0.0",
+  "description": "A multi-tool AI assistant (Writer, Rewriter, Summarizer, Prompt Refiner, Translator, Proofreader) powered by Gemini Nano.",
+
   "permissions": [
     "storage",
     "activeTab",
     "scripting",
     "contextMenus",
-    "notifications"
+    "notifications",
+    "sidePanel",
+    "aiLanguageModelOriginTrial"
   ],
+
   "host_permissions": ["https://*/*", "http://*/*"],
+
   "background": {
     "service_worker": "background.js"
   },
+
   "action": {
     "default_icon": {
       "16": "icons/icon16.png",
@@ -22,11 +28,13 @@
     },
     "default_title": "Gemini Research Assistant"
   },
+
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
@@ -35,17 +43,37 @@
       "run_at": "document_idle"
     }
   ],
+
   "web_accessible_resources": [
     {
       "resources": [
         "panel/panel.html",
         "panel/panel.js",
         "panel/panel.css",
-        "panel/*",
-        "icons/*"
+        "icons/*",
+        "tools/*"
       ],
       "matches": ["<all_urls>"]
     }
   ],
-  "options_page": "options/options.html"
+
+  "options_page": "options/options.html",
+
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+
+  "ai_service_tokens": {
+    "gemini": "AIzaSyCQmxkw39Pd_n1YNP89C9R43hkK7PuqcjQ",
+    "writer": "A/4labGqzP6m+QSStcVMGf/zc07KzBCWsBVxb5fe/jlqrBpccf/zL3SlJ3OQNca09Lcfl/RT0TyT0v2AwEX+qg8AAACAeyJvcmlnaW4iOiJjaHJvbWUtZXh0ZW5zaW9uOi8vbmltZmdlZ2htYmpjYW5nYmtlZ2tmaGpubWNiZGVibWciLCJmZWF0dXJlIjoiQUlXcml0ZXJBUEkiLCJleHBpcnkiOjE3Njk0NzIwMDAsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=",
+    "prompt": "A57729rKqujGg2LD+oU45PVDEaoNrYUevhvSjcsreLRbp+jW/CzMSziII59iIqt27xjTUGgXSHRcGyaBM+nJowcAAACPeyJvcmlnaW4iOiJjaHJvbWUtZXh0ZW5zaW9uOi8vbmltZmdlZ2htYmpjYW5nYmtlZ2tmaGpubWNiZGVibWciLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=",
+    "proofreader": "Ax7Gw1hRYSG9PA01SZ0RXR3YJcIXjno6UV58ZjBSZ322rcfColbGOOu46t0V1OTMG6Jpsk35W9iihIp9fEmV8ggAAACFeyJvcmlnaW4iOiJjaHJvbWUtZXh0ZW5zaW9uOi8vbmltZmdlZ2htYmpjYW5nYmtlZ2tmaGpubWNiZGVibWciLCJmZWF0dXJlIjoiQUlQcm9vZnJlYWRlckFQSSIsImV4cGlyeSI6MTc3OTE0ODgwMCwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ==",
+    "rewriter": "A19ClpS8sbKq6MlOqj4bQB7pVMG4fp5W9H3ygtd7kCT6Dv0LhTDMlx/bfwEgkfshRqDkegXn2qOOH1HeITe7vw0AAACCeyJvcmlnaW4iOiJjaHJvbWUtZXh0ZW5zaW9uOi8vbmltZmdlZ2htYmpjYW5nYmtlZ2tmaGpubWNiZGVibWciLCJmZWF0dXJlIjoiQUlSZXdyaXRlckFQSSIsImV4cGlyeSI6MTc2OTQ3MjAwMCwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ=="
+  },
+
+  "trial_tokens": [
+    "AIzaSyCQmxkw39Pd_n1YNP89C9R43hkK7PuqcjQ"
+  ],
+
+  "minimum_chrome_version": "138"
 }

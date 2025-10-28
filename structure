@@ -1,0 +1,22 @@
+/content/
+  sideToggle.js
+  pageCapture.js
+  sideToggle.css
+
+/panel/
+  panel.html
+  panel.js
+  panel.css
+
+/tools/
+  writer.js
+  rewriter.js
+  summarizer.js
+  promptRefiner.js
+  translator.js
+  proofreader.js
+
+/background.js
+/options/
+  options.html
+/icons/
